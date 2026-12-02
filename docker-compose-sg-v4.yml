@@ -1,0 +1,37 @@
+
+# Configuracion de Selenium Grid con Docker
+services:
+  # Nodo Chrome
+  chrome:
+    image: selenium/node-chrome:4.52.0-20261101
+    platform: linux/amd64
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+
+  # Nodo Edge
+  edge:
+    image: selenium/node-edge:4.52.0-20261101
+    platform: linux/amd64
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+
+  # Nodo Firefox
+  firefox:
+    image: selenium/node-firefox:4.52.0-20261101
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+
+  # Hub central de Selenium Grid
+  selenium-hub:
+    image: selenium/hub:4.52.0-20261101
+    ports:
+      - "127.0.0.1:4444:4444"

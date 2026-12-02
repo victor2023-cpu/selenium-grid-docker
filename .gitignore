@@ -37,3 +37,19 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Configuraciones privadas de IntelliJ
+.idea/
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos del servidor Selenium
+selenium-server-*.jar
+
+# Reportes de ejecucion
+test-output/
+logs/
+*.log
